@@ -1,0 +1,9 @@
+# Licensed TOGAF Standard material (personal-use license) — never commit
+togaf-standard-10th*/
+
+# Licensed or copyrighted course material kept locally only
+udemy-course-materials/
+01-materials/private/
+
+# macOS
+.DS_Store
