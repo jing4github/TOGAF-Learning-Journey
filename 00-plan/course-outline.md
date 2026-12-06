@@ -21,7 +21,7 @@ Status: `todo` → `reviewed` → `solid` (scored ≥ 80% on its quiz)
 | 12 | Phase H: Architecture Change Management | 64–67 | 237–246 | W5 | todo |
 | 13 | Requirements Management | 68–71 | 247–257 | W5 | todo |
 | 14 | Applying the ADM (iterations, information flow, trade-offs) | 72–76 | 258–274 | W6 | todo |
-| 15 | Content & Core Concepts (content framework, metamodel, repository, continuum) | 77–80 | 275–287 | W6 | todo |
-| 16 | Architecture Governance & Architecture Capability | 81–82 | 288–311 | W6 | todo |
+| 15 | Content & Core Concepts (content framework, metamodel, repository, continuum) | 77–80 | 275–287 | W6 | todo ⚠️ weak (58%) |
+| 16 | Architecture Governance & Architecture Capability | 81–82 | 288–311 | W6 | todo ⚠️ weak (50%) |
 | 17 | Exam preparation & Definitions | 83–84 | 312–339 | W7 | todo |
 | 18 | Practice tests | — | 340 | W7–W8 | todo |

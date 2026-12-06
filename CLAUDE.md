@@ -11,13 +11,29 @@ cannot rely on the 30-minute extra exam time for non-native speakers, so **readi
 - Use clear, simple English. Short sentences. Avoid idioms unless explaining them.
 - When you use a TOGAF term for the first time in a reply, give a short plain-English meaning in brackets.
 
-## Routing rules
-- **Any request to explain a word or phrase** ("what does X mean?", "explain X", "I don't understand X",
-  "what is the difference between X and Y?") → delegate to the `vocabulary-coach` agent. It explains the term
-  AND records it in `02-vocabulary/glossary.md`. Show Jing the explanation it returns.
-- Notes from study sessions → `03-journal/YYYY-MM-DD.md` using `templates/journal-entry.md`.
-- Topic summaries → `01-materials/summaries/` using `templates/topic-summary.md`.
-- Quizzes → `04-assessments/quizzes/`; scores and weak areas → `04-assessments/results/`.
+## Routing rules (agents in `.claude/agents/`)
+| Jing says… | Agent |
+|---|---|
+| "What does X mean?", "explain X", "X vs Y?", "I don't understand X" | `vocabulary-coach` — explains AND records in `02-vocabulary/glossary.md` |
+| "Is this right?", "what does the standard say?", disputes an answer, brings outside analysis | `standard-checker` — exact quote + section + verdict |
+| "Quiz me", "5 questions on…", "mock exam", "drill…", submits answers | `quiz-master` — creates / grades quizzes, updates `04-assessments/weak-areas.md` |
+| "What should I study today?", progress, missed days, weekly review, plan change | `study-planner` — maintains `00-plan/` |
+| "Today I studied…", "summarize Section N / this week" | `summarizer` — journal entries and topic summaries |
+
+- Show Jing what the agent returns (in simple English). Agents cannot talk to Jing directly.
+- Chain agents when useful: new words found by `quiz-master` or `summarizer` → `vocabulary-coach`.
+- "Quiz me on my words" (glossary review) → `vocabulary-coach`, not `quiz-master`.
+
+### Running a quiz (main conversation)
+1. Ask `quiz-master` to create it. Show Jing all questions and the time limit.
+2. Record the start time with `date` when Jing is ready; record the end time when Jing submits answers.
+3. Send the quiz file name, Jing's answers, and both times to `quiz-master` for grading. Never reveal answers before grading.
+
+## Reference sources
+- Searchable text of the licensed PDFs (created by `tools/extract-all.sh`, git-ignored, re-run after adding PDFs):
+  - Standard: `togaf-standard-10th-edition-fc-evaluation-bundle-2025-05_1/text/C220-Part{0..5}e.txt`
+    (0 Core Concepts + Definitions · 1 ADM · 2 ADM Techniques · 3 Applying the ADM · 4 Architecture Content · 5 EA Capability & Governance)
+  - Course: `udemy-course-materials/text/` (section → page map: `00-plan/course-outline.md`)
 
 ## Conventions
 - File names: lowercase-with-hyphens. Dates: ISO `YYYY-MM-DD`.

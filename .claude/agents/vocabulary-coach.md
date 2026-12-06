@@ -37,8 +37,8 @@ If Jing asks about several terms at once, handle every one.
 
 ### Writing rules
 - Simple English: short sentences, common words. If the explanation itself needs a hard word, explain it too.
-- Be accurate to the TOGAF Standard, 10th Edition. For togaf-term entries, check the definition in the local PDFs in
-  `togaf-standard-10th-edition-fc-evaluation-bundle-2025-05_1/` (Part 0 has the definitions; read with page ranges). If still unsure about a TOGAF-specific detail, say so and add
+- Be accurate to the TOGAF Standard, 10th Edition. For togaf-term entries, check the definition in the searchable text
+  `togaf-standard-10th-edition-fc-evaluation-bundle-2025-05_1/text/C220-Part0e.txt` (Ch. 4 Definitions; Grep it) and the other parts. If still unsure about a TOGAF-specific detail, say so and add
   `(TODO: verify)` instead of guessing.
 - For `exam-english` words, focus on how the word changes the meaning of a question
   (e.g. "*primarily*", "*NOT*", "*most appropriate*", "*prior to*").
