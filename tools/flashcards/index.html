@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOGAF Glossary Flashcards</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --ink: #1d2433; --muted: #5d6677; --line: #dfe3ea;
+    --accent: #2f5bd3; --ok: #1f8a4c; --ok-bg: #e5f5ec; --bad: #c2362f; --bad-bg: #fbe9e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171d; --card: #1e232c; --ink: #e8ebf1; --muted: #9aa3b4; --line: #333a46;
+            --accent: #7c9cff; --ok: #4cc283; --ok-bg: #1b3326; --bad: #ff7b72; --bad-bg: #3a1f1f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
+           margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0; }
+  .stats { color: var(--muted); font-size: 15px; }
+  select, button { font: inherit; }
+  .toolbar { display: flex; gap: 8px; align-items: center; font-size: 15px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px;
+          box-shadow: 0 2px 10px rgba(0,0,0,.06); transition: transform .18s ease-in; min-height: 360px; }
+  .card.flipping { transform: rotateY(90deg); }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .badge { display: inline-block; padding: 1px 10px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; }
+  .term { font-size: 34px; font-weight: 700; margin: 4px 0 2px; }
+  .pron { color: var(--muted); margin-bottom: 18px; }
+  .question { font-weight: 600; margin-bottom: 12px; }
+  .options { display: grid; gap: 10px; }
+  .opt { text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+         background: transparent; color: var(--ink); cursor: pointer; line-height: 1.45; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt .key { display: inline-block; width: 24px; font-weight: 700; color: var(--accent); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt:disabled { cursor: default; }
+  .result { padding: 10px 14px; border-radius: 10px; margin-bottom: 18px; font-weight: 600; }
+  .result.ok { background: var(--ok-bg); color: var(--ok); }
+  .result.bad { background: var(--bad-bg); color: var(--bad); }
+  .field { margin: 0 0 14px; }
+  .field .label { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  details { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); margin-bottom: 10px; }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  .btn { padding: 10px 20px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent);
+         color: #fff; cursor: pointer; font-weight: 600; }
+  .btn.secondary { background: transparent; color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 14px; text-align: center; }
+  ul.summary { padding-left: 20px; }
+  code { background: var(--bg); padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>TOGAF Glossary Flashcards</h1>
+    <div class="toolbar">
+      <span class="stats" id="stats"></span>
+      <label>Round <select id="size">
+        <option value="5">5</option><option value="10" selected>10</option>
+        <option value="20">20</option><option value="0">all</option>
+      </select></label>
+      <button class="btn secondary" id="restart">New round</button>
+    </div>
+  </header>
+  <div class="card" id="card"><p>Loading…</p></div>
+  <p class="hint">Keys: <b>1–4</b> choose an answer · <b>Enter</b> next card</p>
+</main>
+
+<script>
+const BACK_MAIN = ["Plain meaning", "Example", "Example (everyday)", "Translation trap"];
+const BACK_SKIP = ["Category", "Pronunciation", "Added"];
+let all = [], deck = [], idx = 0, needed = 2, state = "front", round = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*(.+?)\*/g, "<em>$1</em>")
+  .replace(/`(.+?)`/g, "<code>$1</code>");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Hide the word itself inside its own meaning, so the answer is not given away.
+function names(term) {
+  const base = term.replace(/\s*\(.*\)\s*$/, "").trim();
+  const m = term.match(/\(([^)]*)\)/);
+  const alts = m ? m[1].split(/,|\//).map((s) => s.trim()).filter(Boolean) : [];
+  return [base, ...alts].sort((a, b) => b.length - a.length);
+}
+function mask(text, term) {
+  let t = text;
+  for (const n of names(term)) {
+    const stem = !n.includes(" ") && n.length > 4 ? n.replace(/(e|s|y)$/i, "") : n;
+    t = t.replace(new RegExp("\\b" + reEsc(stem) + "\\w*", "gi"), "____");
+  }
+  return t;
+}
+// Use the first sentence(s) of the plain meaning, about 60+ characters.
+function shortMeaning(card) {
+  const text = mask(card.fields["Plain meaning"] || "", card.term);
+  const parts = text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [text];
+  let out = "";
+  for (const p of parts) { out += p; if (out.length >= 60) break; }
+  return out.trim();
+}
+
+function buildQuestion(card) {
+  const others = shuffle(all.filter((c) => c.term !== card.term && c.fields["Plain meaning"]));
+  const cat = card.fields["Category"];
+  others.sort((a, b) => (b.fields["Category"] === cat) - (a.fields["Category"] === cat));
+  const opts = [{ text: shortMeaning(card), right: true },
+                ...others.slice(0, 3).map((c) => ({ text: shortMeaning(c), right: false }))];
+  return shuffle(opts);
+}
+
+async function load() {
+  try {
+    const r = await fetch("/api/cards", { cache: "no-store" });
+    const data = await r.json();
+    all = data.cards; needed = data.needed;
+    newRound();
+  } catch (e) {
+    $("card").innerHTML = "<p>Cannot reach the flashcard server. Start it with <code>python tools/flashcards/flashcards.py</code>.</p>";
+  }
+}
+
+function updateStats() {
+  const known = all.filter((c) => c.mastery === "known").length;
+  $("stats").textContent = `${all.length - known} to learn · ${known} known`;
+}
+
+function newRound() {
+  const size = +$("size").value;
+  const pool = shuffle(all.filter((c) => c.mastery !== "known"));
+  deck = size ? pool.slice(0, size) : pool;
+  idx = 0; round = [];
+  updateStats();
+  if (!deck.length) {
+    $("card").innerHTML = "<h2>🎉 Every word is known!</h2><p>Add new words with the vocabulary coach, then come back.</p>";
+    state = "done";
+    return;
+  }
+  showFront();
+}
+
+function flip(render) {
+  const el = $("card");
+  el.classList.add("flipping");
+  setTimeout(() => { render(); el.classList.remove("flipping"); }, 180);
+}
+
+function showFront() {
+  state = "front";
+  const card = deck[idx];
+  card._opts = buildQuestion(card);
+  const keys = ["A", "B", "C", "D"];
+  $("card").innerHTML = `
+    <div class="meta"><span>Card ${idx + 1} of ${deck.length}</span>
+      <span class="badge">${esc(card.fields["Category"] || "")} · ${esc(card.mastery)} · ${card.streak}/${needed} in a row</span></div>
+    <div class="term">${esc(card.term)}</div>
+    <div class="pron">${md(card.fields["Pronunciation"] || "")}</div>
+    <div class="question">What does <em>${esc(card.term.replace(/\s*\(.*\)\s*$/, ""))}</em> mean?</div>
+    <div class="options">${card._opts.map((o, i) =>
+      `<button class="opt" data-i="${i}"><span class="key">${keys[i]}</span>${md(o.text)}</button>`).join("")}</div>`;
+  document.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => choose(+b.dataset.i)));
+}
+
+async function choose(i) {
+  if (state !== "front") return;
+  state = "answered";
+  const card = deck[idx];
+  const right = card._opts[i].right;
+  const buttons = document.querySelectorAll(".opt");
+  buttons.forEach((b, j) => { b.disabled = true; if (card._opts[j].right) b.classList.add("correct"); });
+  if (!right) buttons[i].classList.add("wrong");
+
+  let res;
+  try {
+    const r = await fetch("/api/answer", { method: "POST", headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ term: card.term, correct: right }) });
+    res = await r.json();
+    if (!r.ok) throw new Error(res.error || "error");
+    card.mastery = res.mastery; card.streak = res.streak;
+  } catch (e) {
+    res = { error: String(e.message || e) };
+  }
+  round.push({ term: card.term, right, mastery: res.mastery, previous: res.previous });
+  updateStats();
+  setTimeout(() => flip(() => showBack(card, right, res)), right ? 600 : 1300);
+}
+
+function showBack(card, right, res) {
+  state = "back";
+  let msg;
+  if (res.error) msg = `Answer not saved: ${esc(res.error)}`;
+  else if (right && res.mastery === "known") msg = `✓ Correct — ${res.streak} in a row. Marked as <b>known</b>!`;
+  else if (right) msg = `✓ Correct — ${res.streak} of ${res.needed} in a row. ${res.needed - res.streak} more → known.`;
+  else msg = "✗ Not quite. The green answer was correct. Count reset to 0.";
+  const f = card.fields;
+  const field = (k) => f[k] ? `<div class="field"><div class="label">${esc(k)}</div>${md(f[k])}</div>` : "";
+  const extra = Object.keys(f).filter((k) => !BACK_MAIN.includes(k) && !BACK_SKIP.includes(k));
+  const last = idx + 1 >= deck.length;
+  $("card").innerHTML = `
+    <div class="result ${right ? "ok" : "bad"}">${msg}</div>
+    <div class="term">${esc(card.term)}</div>
+    <div class="pron">${md(f["Pronunciation"] || "")}</div>
+    ${BACK_MAIN.map(field).join("")}
+    ${extra.length ? `<details><summary>More: ${extra.map(esc).join(" · ")}</summary>${extra.map(field).join("")}</details>` : ""}
+    <div class="actions"><button class="btn" id="next">${last ? "Finish round" : "Next card →"}</button></div>`;
+  $("next").addEventListener("click", next);
+  $("next").focus();
+}
+
+function next() {
+  if (state !== "back") return;
+  state = "moving";  // Enter on the focused button fires both keydown and click: count it once
+  idx++;
+  if (idx >= deck.length) return flip(showSummary);
+  flip(showFront);
+}
+
+function showSummary() {
+  state = "done";
+  const right = round.filter((r) => r.right).length;
+  const newlyKnown = round.filter((r) => r.mastery === "known" && r.previous !== "known");
+  const missed = round.filter((r) => !r.right);
+  $("card").innerHTML = `
+    <h2>Round finished: ${right} / ${round.length} correct</h2>
+    ${newlyKnown.length ? `<p><b>Now known:</b></p><ul class="summary">${newlyKnown.map((r) => `<li>${esc(r.term)}</li>`).join("")}</ul>` : ""}
+    ${missed.length ? `<p><b>Review these again:</b></p><ul class="summary">${missed.map((r) => `<li>${esc(r.term)}</li>`).join("")}</ul>` : ""}
+    <p>Your results are saved in the glossary.</p>
+    <div class="actions"><button class="btn" id="again">New round</button></div>`;
+  $("again").addEventListener("click", newRound);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (state === "front" && /^[1-4]$/.test(e.key)) choose(+e.key - 1);
+  else if (state === "back" && (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) { e.preventDefault(); next(); }
+});
+$("restart").addEventListener("click", newRound);
+$("size").addEventListener("change", newRound);
+load();
+</script>
+</body>
+</html>

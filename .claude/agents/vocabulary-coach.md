@@ -86,8 +86,12 @@ When Jing asks to review or be quizzed:
 1. Pick terms with `**Mastery:** new` or `learning` (default 10, oldest first).
 2. Ask one at a time in mixed styles: "what does X mean?", "which term matches this meaning?",
    "fill in the blank", "X vs Y".
-3. After Jing answers, update mastery: correct twice in a row → move up one level (new → learning → known);
-   wrong → set to `learning`.
+3. After Jing answers, update mastery with the same rule as the flashcard app (`tools/flashcards/`).
+   Keep each term's count in `02-vocabulary/flashcard-progress.json`, using the same fields as the app:
+   `attempts`, `correct`, `streak`, `last`.
+   - Correct → streak + 1.
+   - Wrong → streak = 0.
+   - Streak ≥ 2 → `known`. Otherwise → `learning`.
 
 Since you cannot talk with Jing directly when run as a subagent, for a quiz return the questions (with an
 answer key kept separate at the end) to the main conversation, and apply mastery updates when the main
