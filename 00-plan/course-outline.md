@@ -9,7 +9,7 @@ Status: `todo` → `reviewed` → `solid` (scored ≥ 80% on its quiz)
 |---|---|---|---|---|---|
 | 1 | Welcome, certification program | 1–3 | 3–15 | W0 | reviewed (2026-12-10) |
 | 2 | Introduction to Enterprise Architecture | 4–13 | 16–43 | W1 | reviewed (2026-12-10) |
-| 3 | ADM overview, artifacts & deliverables, stakeholders/concerns/views | 14–16 | 44–62 | W1 | todo |
+| 3 | ADM overview, artifacts & deliverables, stakeholders/concerns/views | 14–16 | 44–62 | W1 | reviewed (2026-12-11) |
 | 4 | Preliminary Phase (incl. Architecture Principles) | 17–20 | 63–77 | W2 | todo |
 | 5 | Phase A: Architecture Vision | 21–33 | 78–135 | W2 | todo |
 | 6 | Phase B: Business Architecture (incl. Gap Analysis) | 34–37 | 136–151 | W3 | todo |

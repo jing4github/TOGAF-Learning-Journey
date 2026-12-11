@@ -1,0 +1,62 @@
+{
+  "Architecture Abstraction (Abstraction Levels)": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Capability": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Concern": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Contextual": {
+    "attempts": 1,
+    "correct": 0,
+    "last": "2026-12-11",
+    "streak": 0
+  },
+  "Convention (Conventions)": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Enterprise Metamodel": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Entity (Metamodel Entity)": {
+    "attempts": 1,
+    "correct": 0,
+    "last": "2026-12-11",
+    "streak": 0
+  },
+  "Frame (frame a concern)": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Generic": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  },
+  "Metamodel": {
+    "attempts": 1,
+    "correct": 1,
+    "last": "2026-12-11",
+    "streak": 1
+  }
+}

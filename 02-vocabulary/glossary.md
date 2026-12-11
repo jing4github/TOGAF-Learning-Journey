@@ -7,7 +7,7 @@ Rules: alphabetical by term within each letter section; one entry per term; upda
 Entry format: see .claude/agents/vocabulary-coach.md
 -->
 
-**Total terms:** 22  ·  **Last updated:** 2026-12-11
+**Total terms:** 26  ·  **Last updated:** 2026-12-11
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [0-9](#0-9)
 
@@ -44,7 +44,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Plain meaning:** The actual picture or document that shows one part of the architecture to a stakeholder, so they can see that their worries are handled. It is *what you see*.
 - **In TOGAF:** Part 0, 4.20: "A representation of a system from the perspective of a related set of concerns." Part 4, 3.1: it "consists of one or more architecture models of the system"; it is "what you see" and "is always specific to the architecture for which it is created". "Every architecture view has an associated architecture viewpoint that describes it, at least implicitly." In the ISO/IEC/IEEE 42010 model: a View **addresses** Concerns and is **governed by** exactly one Viewpoint. "View" alone is a synonym.
 - **Example:** Part 4, 3.1.1: The Open Group's real diagram of its US/UK sites and business functions (Figure 3-2) is the *view*; Table 3-1 (stakeholders, concerns, modeling technique) is the viewpoint behind it.
-- **Don't confuse with:** *Architecture Viewpoint* — viewpoint = the generic, reusable template/rules ("where you look from"); view = the specific, filled-in result for one architecture ("what you see"). One viewpoint governs many views; each view has one viewpoint. *Architecture Model* — a view is made of one or more models (a view picks parts of models for a stakeholder).
+- **Don't confuse with:** *Architecture Viewpoint* — viewpoint = the generic, reusable template/rules ("where you look from"); view = the specific, filled-in result for one architecture ("what you see"). One viewpoint governs many views; each view has one viewpoint. *Architecture Model* — a view is made of one or more models (a view picks parts of models for a stakeholder). **Keyword trick:** "A *representation* of…" → View; "A *specification* of the conventions…" → Viewpoint. "*incorporates* models" → View (contains); "*references* model kinds" → Viewpoint (points to). A diagram made for a stakeholder (e.g. the CFO) is always a view.
 - **Word family:** view / viewpoint / viewer / Taxonomy of Architecture Views (4.80)
 - **Added:** 2026-12-11 · **Mastery:** new
 
@@ -54,7 +54,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Plain meaning:** The template and rules for making one *kind* of view: who it is for, which concerns it covers, and which modeling technique to use. It is *where you look from*, not the picture itself.
 - **In TOGAF:** Part 0, 4.21: "A specification of the conventions for a particular kind of architecture view." Note: it is "the definition or schema for that kind of architecture view" and "establishes the conventions for constructing, interpreting, and using an architecture view to address a specific concern (or set of concerns)". Part 4, 3.1: "Architecture viewpoints are generic, and can be stored in libraries for re-use"; it "references one or more model kinds". Stored in the *Viewpoint Library* (4.88), in the Reference Library of the Architecture Repository. In 42010: a Viewpoint **frames** Concerns and **governs** Views.
 - **Example:** Which statement about architecture viewpoints is correct? (Answer: They are generic and can be stored in libraries for re-use.)
-- **Don't confuse with:** *Architecture View* — viewpoint = generic template, reusable across architectures; view = specific result for one architecture. Trap: an option saying "a viewpoint is specific to one architecture" or "a view is stored in a library for re-use" is wrong. *Model Kind* (4.58: "Conventions for a type of modeling") — a viewpoint uses model kinds, the way a view uses models. *Concern* (4.37: "An interest in a system relevant to one or more of its stakeholders") — the viewpoint is built *for* concerns.
+- **Don't confuse with:** *Architecture View* — viewpoint = generic template, reusable across architectures; view = specific result for one architecture. Trap: an option saying "a viewpoint is specific to one architecture" or "a view is stored in a library for re-use" is wrong. *Model Kind* (4.58: "Conventions for a type of modeling") — a viewpoint uses model kinds, the way a view uses models. *Concern* (4.37: "An interest in a system relevant to one or more of its stakeholders") — the viewpoint is built *for* concerns. **Keyword trick:** "A *specification* of the conventions…" → Viewpoint; "A *representation* of…" → View. "*references* model kinds" → Viewpoint (points to rules); "*incorporates* models" → View (contains content).
 - **Word family:** viewpoint / Viewpoint Library / point of view
 - **Added:** 2026-12-11 · **Mastery:** new
 
@@ -91,7 +91,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example:** Sponsor and Finance have a *concern*: AI usage cost is not fixed, so the project needs a pricing strategy and usage guardrails. The "AI Usage Cost Control" viewpoint is built for this concern.
 - **Don't confuse with:** *concern* in everyday English (= a worry; e.g. "allay concerns" in Part 0, 3.16) — the TOGAF term is wider, any *interest*. *Requirement* (a specific, testable need that the architecture must meet — a concern is broader and comes earlier). *Stakeholder* (the person or group who *has* the concern).
 - **Word family:** concern / concerns / concerned (about) / concerning (= about)
-- **Added:** 2026-12-11 · **Mastery:** new
+- **Added:** 2026-12-11 · **Mastery:** learning
 
 ### Contextual
 - **Category:** exam-english
@@ -102,7 +102,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example (everyday):** The joke was funny only in context; without the *contextual* information, nobody laughed.
 - **Don't confuse with:** *Conceptual* (3.7.2, the second level — **What**: requirements and services). Memory trick: con-**TEXT**-ual = the background "text" around the work (Why); con-**CEPT**-ual = the "concept" or idea of what is needed (What).
 - **Word family:** context / contextual / contextually / contextualize
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ### Convention (Conventions)
 - **Category:** formal-english
@@ -117,7 +117,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Use it in your writing:** "All diagrams in this deliverable follow the naming conventions defined in the Architecture Repository."
 - **Don't confuse with:** *standard* (an official, formally approved rule — stronger); *principle* (a high-level rule of intent, e.g. Architecture Principle 4.19 — about *what* to aim for, not *how* to draw); *conventional* (adjective = ordinary, not new — a different meaning).
 - **Word family:** convention / conventions / conventional / conventionally / unconventional
-- **Added:** 2026-12-11 · **Mastery:** new
+- **Added:** 2026-12-11 · **Mastery:** learning
 
 ## D
 
@@ -159,7 +159,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Use it in your writing:** "The security viewpoint frames the concerns of the CISO and the audit team."
 - **Don't confuse with:** *address* (deal with or answer a concern — what a view does); *governs* (controls / sets the rules for — what a viewpoint does to a view); *framework* (a structure of ideas or methods, e.g. the TOGAF framework — a noun, not this verb).
 - **Word family:** frame / framed / framing / framework
-- **Added:** 2026-12-11 · **Mastery:** new
+- **Added:** 2026-12-11 · **Mastery:** learning
 
 ## G
 
@@ -176,7 +176,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Use it in your writing:** "We will define a generic cost-control viewpoint and store it in the Viewpoint Library, so other AI projects can reuse it."
 - **Don't confuse with:** *general* (near-synonym, more everyday, also means "not detailed"); *genetic* (about genes — sounds similar); *abstract* (not concrete; generic = reusable for many cases — the Continuum lists both: "generic to specific, abstract to concrete").
 - **Word family:** generic / generically / genericity (technical) / generalize
-- **Added:** 2026-12-11 · **Mastery:** new
+- **Added:** 2026-12-11 · **Mastery:** learning
 
 ### Govern (governs, governance)
 - **Category:** formal-english
@@ -221,6 +221,21 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Use it in your writing:** "The current cost diagram implicitly assumes a fixed price; we will make this assumption explicit in the AI Usage Cost Control viewpoint."
 - **Don't confuse with:** *explicitly* (clearly stated — the opposite); *indirectly* (through another person or step — about the route, not about being stated); *implicate* (to show someone is involved in a crime).
 - **Word family:** imply / implicit / implicitly / implication / explicit / explicitly
+- **Added:** 2026-12-11 · **Mastery:** new
+
+### Incorporate
+- **Category:** formal-english
+- **Pronunciation:** /in-KOR-puh-rayt/ — "in-kor-puh-rayt" (stress on "KOR")
+- **Plain meaning:** To include something as a real part of a bigger thing. "X incorporates Y" = Y is inside X.
+- **In TOGAF:** — (no special TOGAF meaning). Key verb for the View side. Part 0, 4.58 Model Kind (Note), same text in Part 4, 3.1: "An architecture viewpoint references one or more model kinds; an architecture view incorporates one or more models." Trick: **view incorporates models = the view CONTAINS real content** (what you see). Compare Part 4, 3.1: a view "consists of one or more architecture models".
+- **Example:** "…an architecture view *incorporates* one or more models" (Part 0, 4.58 Note). Plain version: the view has real models inside it, e.g. the CFO's cost diagram contains a cost model.
+- **Example (everyday):** The new design *incorporates* many ideas from our customers.
+- **Translation trap:** Dictionaries give "merge / combine / include". "Merge" is too strong: the models do not disappear into the view; they become **parts of** it. "Include" is close, but *incorporate* says the part is built in, not just mentioned. Second meaning: "to incorporate a company" = make it a legal company ("Inc.").
+- **Register:** formal / written. In casual speech say "include", "contain", or "build in".
+- **Common patterns:** "X incorporates Y"; "incorporate Y **into / in** X"; passive "Y is incorporated into X". ✗ "incorporate with Y" (use *into*).
+- **Use it in your writing:** "The cost control view incorporates the monthly usage model and the provider pricing model."
+- **Don't confuse with:** *reference* (its pair: a viewpoint **references** model kinds = points to them, does not contain them; a view **incorporates** models = contains them). *consist of* (near-synonym; "consists of" lists all the parts). *cooperate* (work together — sounds a bit similar).
+- **Word family:** incorporate / incorporated / incorporation / Inc.
 - **Added:** 2026-12-11 · **Mastery:** new
 
 ## J
@@ -277,6 +292,36 @@ Entry format: see .claude/agents/vocabulary-coach.md
 
 ## R
 
+### Reference (verb)
+- **Category:** formal-english
+- **Pronunciation:** /REF-er-unss/ — "ref-er-unss" (stress on "REF")
+- **Plain meaning:** As a verb: to point to or name something that exists somewhere else, without copying it inside. "X references Y" = X says "use Y", but Y stays outside X.
+- **In TOGAF:** — (no special TOGAF meaning). Key verb for the Viewpoint side. Part 0, 4.58 Model Kind (Note), same text in Part 4, 3.1: "An architecture viewpoint references one or more model kinds; an architecture view incorporates one or more models." Trick: **viewpoint references model kinds = the viewpoint POINTS TO rules** (where you look from); it holds no real content.
+- **Example:** "An architecture viewpoint *references* one or more model kinds" (Part 0, 4.58 Note). Plain version: the viewpoint says which types of model to use (for example "use a location map"), but it contains no actual model.
+- **Example (everyday):** The report *references* three earlier studies in its footnotes.
+- **Translation trap:** The usual translation is the noun "reference" (a book you look things up in, or a letter about a job candidate) or "refer to / cite". As a technical verb it means **point to without containing** — like a link or a footnote. It does not mean "use as a model to copy" or "consult for help".
+- **Register:** formal / technical (the verb use is common in IT and documents). In casual speech say "point to", "mention", or "refer to".
+- **Common patterns:** "X references Y" (direct object, no preposition); "as referenced in Section 3"; noun "a reference **to** sth". ✗ "references to Y" as a verb ("the viewpoint references to model kinds" is wrong — use *refers to* or *references*).
+- **Use it in your writing:** "The AI Usage Cost Control viewpoint references two model kinds: a cost breakdown table and a usage trend chart."
+- **Don't confuse with:** *incorporate* (its pair: a view **incorporates** models = contains them; a viewpoint **references** model kinds = points to them). *refer to* (same idea, less technical, needs *to*). *reverence* (deep respect — sounds similar).
+- **Word family:** refer / reference / referenced / referencing / referral
+- **Added:** 2026-12-11 · **Mastery:** new
+
+### Representation
+- **Category:** formal-english
+- **Pronunciation:** /rep-ri-zen-TAY-shun/ — "rep-ri-zen-tay-shun" (stress on "TAY")
+- **Plain meaning:** A picture, model, or description that shows something real. It is the *result you can look at*, not the rules for making it.
+- **In TOGAF:** No separate definition, but the key word in two definitions. Part 0, 4.20 Architecture View: "A representation of a system from the perspective of a related set of concerns." Part 0, 4.17 Architecture Model: "A representation of a subject of interest." Trick: **representation → View (or Model) = what you see**, the real content. If an exam option begins "A representation of…", think View/Model, not Viewpoint.
+- **Example:** "A *representation* of a system from the perspective of a related set of concerns" (Part 0, 4.20). Jing's case: the diagram made for the CFO is a representation, so it is a **view**, not a viewpoint.
+- **Example (everyday):** The map is a simple *representation* of the subway lines, not their real shape.
+- **Translation trap:** Dictionaries often give "representative / acting for someone" (a person who speaks for a group, or "representation" in parliament). In definitions it means **a thing that shows or stands for something else** — a picture or model. It is countable here ("a representation").
+- **Register:** formal / academic. In casual speech say "picture", "model", or "description".
+- **Common patterns:** "a representation **of** sth"; "a simplified / visual / graphical representation"; verb "X represents Y". ✗ "a representation for a system" (use *of*).
+- **Use it in your writing:** "Figure 2 is a simplified representation of the current application landscape for the Finance stakeholders."
+- **Don't confuse with:** *specification* (its pair: **specification → Viewpoint** = the rules; **representation → View** = the result). *representative* (a person who acts for others). *presentation* (a talk with slides — no "re-").
+- **Word family:** represent / representation / representative / representational
+- **Added:** 2026-12-11 · **Mastery:** new
+
 ## S
 
 ### Schema (Schemas)
@@ -292,6 +337,21 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Use it in your writing:** "Each architecture view in this document follows the schema defined in the corresponding viewpoint."
 - **Don't confuse with:** *scheme* (a plan or system, sometimes a dishonest plan — "a pension scheme", "a scam scheme"); *schematic* (a simple technical drawing, e.g. an electrical diagram); *model* (a representation of real things — a schema is the structure a model follows).
 - **Word family:** schema / schemas / schemata / schematic
+- **Added:** 2026-12-11 · **Mastery:** new
+
+### Specification
+- **Category:** formal-english
+- **Pronunciation:** /spes-i-fi-KAY-shun/ — "spes-i-fi-kay-shun" (stress on "KAY")
+- **Plain meaning:** A detailed, exact description of what something must be or how it must be made — the rules, not the finished thing.
+- **In TOGAF:** No separate definition, but the key word in Part 0, 4.21 Architecture Viewpoint: "A specification of the conventions for a particular kind of architecture view." Also Part 4, 3.1: a viewpoint library is "a collection of the specifications of architecture viewpoints". Trick: **specification → Viewpoint = the rules / where you look from**. If an exam option begins "A specification of the conventions…", the answer is Viewpoint, not View.
+- **Example:** "A *specification* of the conventions for a particular kind of architecture view" (Part 0, 4.21). Plain version: a viewpoint writes down the rules for one kind of view.
+- **Example (everyday):** The builder followed the architect's *specifications* for the kitchen: size, materials, and colours.
+- **Translation trap:** The short translation "specs" makes learners think of product numbers (CPU speed, screen size). In a standard it means **a written set of exact rules or requirements** that something must follow. It describes what to make, it is not the thing made. Countable: "a specification", "specifications".
+- **Register:** formal / technical. In casual speech say "the rules", "the requirements", or "specs".
+- **Common patterns:** "a specification **of / for** sth"; "meet / follow the specification(s)"; "**to** specification" (= exactly as required); verb "specify sth". ✗ "a specification about sth" (use *of* or *for*).
+- **Use it in your writing:** "The appendix contains the specification of the cost control viewpoint: stakeholders, concerns, and model kinds."
+- **Don't confuse with:** *representation* (its pair: **representation → View** = what you see; **specification → Viewpoint** = the rules). *description* (wider and less strict — any account of something). *specific* (adjective = particular; a view is specific, a viewpoint is generic — do not mix "specific" with "specification").
+- **Word family:** specify / specification / specific / specifically / spec
 - **Added:** 2026-12-11 · **Mastery:** new
 
 ### Synergy (Synergies)
