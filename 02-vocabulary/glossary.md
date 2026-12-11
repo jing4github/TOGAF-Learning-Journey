@@ -7,7 +7,7 @@ Rules: alphabetical by term within each letter section; one entry per term; upda
 Entry format: see .claude/agents/vocabulary-coach.md
 -->
 
-**Total terms:** 8  ·  **Last updated:** 2026-12-08
+**Total terms:** 10  ·  **Last updated:** 2026-12-11
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [0-9](#0-9)
 
@@ -21,7 +21,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example:** Which abstraction level is "implementation-independent" and answers *how* to structure the functionality? (Answer: Logical.)
 - **Don't confuse with:** *Architecture levels* Strategic / Segment / Capability (these are about breadth and time, not abstraction); *Contextual vs Conceptual* (Why vs What). Order memory trick: "**C**an **C**ats **L**ike **P**izza?" = Contextual, Conceptual, Logical, Physical.
 - **Word family:** abstract / abstraction / abstracted
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ## B
 
@@ -36,7 +36,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example (everyday):** Our new phone has the *capability* to translate speech in real time.
 - **Don't confuse with:** *capacity* (how much you can do — volume, size); *Architecture Capability* (the EA team's own ability to do architecture work — set up in the Preliminary Phase); *Business Capability* (an ability of the business, shown on a capability map).
 - **Word family:** capable / capability / capabilities / incapable
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ### Capability Architecture
 - **Category:** togaf-term
@@ -71,7 +71,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example:** In which ADM phase does the enterprise define its Enterprise Metamodel and Content Framework? (Answer: Preliminary Phase.)
 - **Don't confuse with:** *Content Framework* (how to *categorize and structure* the work products — catalogs, matrices, diagrams, by ADM phase) vs *Enterprise Metamodel* (which *entity types and relationships* exist). *Architecture Repository* (where the content is *stored*). *Model* (a real description of your enterprise — the instances).
 - **Word family:** metamodel / metamodel entity / Core Enterprise Metamodel / Organization-Specific Metamodel
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ### Entity (Metamodel Entity)
 - **Category:** togaf-term
@@ -82,7 +82,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example (everyday):** The bank and its online shop are separate legal *entities*, so they pay tax separately.
 - **Don't confuse with:** *Data Entity* (one specific entity type: "data that is recognized by the business as a distinct concept" — Phase C Data); *instance* (one real example of a type, e.g. "Teller" is an instance of the entity Role).
 - **Word family:** entity / entities / metamodel entity / Data Entity
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ## F
 
@@ -120,7 +120,7 @@ Entry format: see .claude/agents/vocabulary-coach.md
 - **Example (everyday):** A database schema is like a metamodel: it says a "Customer" table has a name and email; the rows are the real customers.
 - **Don't confuse with:** *Model* (describes real things, e.g. "Jing is a Job Seeker"); *metadata* (4.54: "Data about data" — describes data, not model types); *meta-model* / *meta model* (same word, different spelling — the Standard writes "metamodel").
 - **Word family:** model / modeling / metamodel / metadata / meta-
-- **Added:** 2026-12-08 · **Mastery:** new
+- **Added:** 2026-12-08 · **Mastery:** learning
 
 ## N
 
@@ -128,11 +128,37 @@ Entry format: see .claude/agents/vocabulary-coach.md
 
 ## P
 
+### Pertain (pertain to)
+- **Category:** formal-english
+- **Pronunciation:** /per-TAYN/ — "per-tayn" (stress on "TAYN", rhymes with "rain")
+- **Plain meaning:** To be about something, or to be connected with it. "X pertains to Y" = "X is about Y" or "X has to do with Y".
+- **In TOGAF:** — (no special TOGAF meaning). The word appears in the Standard. Part 0, 4.37 Concern (the Note): "Concerns may pertain to any aspect of the system's functioning, development, or operation…" (the same text is in Part 4, 3.1 Basic Concepts). Part 1, 6.5.2.3 Data Governance (Phase C): "Structure: this dimension pertains to whether the enterprise has the necessary organizational structure…"
+- **Example:** "Concerns may *pertain to* any aspect of the system's functioning, development, or operation" (Part 0, 4.37). Plain version: a concern can be about any part of how the system works, is built, or is run.
+- **Example (everyday):** Please send me only the emails that *pertain to* the Toronto project.
+- **Translation trap:** Google Translate gives "belong to" (in Chinese, a word for ownership or membership). That is wrong here. A concern about security does not *belong to* security, and security does not own it. The concern is *about* security. "Pertain to" means a **topic link** (is about / is relevant to), not **ownership** or **being a member** of a group.
+- **Register:** formal (reports, standards, policies, legal text). In casual speech say "be about", "have to do with", or "relate to".
+- **Common patterns:** "pertain **to** sth" (always with *to*); "X pertains to whether…" (Part 1 style); "matters / documents / issues **pertaining to** sth"; "pertinent" (adjective = relevant). ✗ "pertain sth" (no object without *to*); ✗ "pertain with / pertain on"; ✗ "is pertained to" (not used in the passive).
+- **Use it in your writing:** "This section summarizes the risks pertaining to the data migration in Phase F."
+- **Don't confuse with:** *belong to* (ownership or membership: "this laptop belongs to Jing"); *relate to* (near-synonym, less formal, and can also mean "feel connected to a person or idea"); *apply to* (a rule *applies to* someone = they must follow it; "pertain to" only says the topic is linked, not that a rule must be followed).
+- **Word family:** pertain / pertaining (to) / pertinent / pertinence / impertinent (= rude — a different meaning!)
+- **Added:** 2026-12-11 · **Mastery:** new
+
 ## Q
 
 ## R
 
 ## S
+
+### Synergy (Synergies)
+- **Category:** exam-english
+- **Pronunciation:** /SIN-er-jee/ — "sin-er-jee" (stress on "SIN")
+- **Plain meaning:** When two or more parts work together, the total result is bigger than if each part worked alone ("1 + 1 = 3"). Often means shared work, shared systems, or savings.
+- **In TOGAF:** No special TOGAF definition. It names one benefit of EA. Part 0, 1.1 Executive Overview: EA enables "an integrated strategy which permits the closest possible synergies across the enterprise and beyond". The Udemy slide "Enterprise Architecture – Purpose (1/2)" (marked Exam) shortens it to "Enables an integrated strategy with synergies across the enterprise and beyond". Plain version: one joined-up plan where all parts of the organization (*across the enterprise*) and partners and suppliers outside it (*and beyond*) work together. Also in Part 4, 3.6.4.2 (Driver/Goal/Objective catalog helps "identify synergies across the organization", e.g. several units with similar objectives) and in the course's architecture-level slides ("Identify synergies", "Identify project synergies").
+- **Example:** Which is a purpose of Enterprise Architecture? (Answer: It enables an integrated strategy with *synergies* across the enterprise and beyond.)
+- **Example (everyday):** Two departments share one customer database, so both work better and the company pays for only one system — that is a *synergy*. After a merger, managers talk about "merger *synergies*" (savings from combining).
+- **Don't confuse with:** *energy* (power to do work — not related); *integration* (joining parts so they connect — the *method*; synergy is the extra *result*); *alignment* (parts point toward the same goal — needed for synergy, but not the same).
+- **Word family:** synergy / synergies (plural — the exam wording is "synergies across the enterprise and beyond") / synergistic / synergize
+- **Added:** 2026-12-10 · **Mastery:** learning
 
 ## T
 

@@ -15,6 +15,7 @@ cannot rely on the 30-minute extra exam time for non-native speakers, so **readi
 | Jing says… | Agent |
 |---|---|
 | "What does X mean?", "explain X", "X vs Y?", "I don't understand X" | `vocabulary-coach` — explains AND records in `02-vocabulary/glossary.md` |
+| Pastes a passage: "find the hard words", "help me read this" | `vocabulary-coach` — lists TOGAF terms, formal document English, and exam signal words; records them |
 | "Is this right?", "what does the standard say?", disputes an answer, brings outside analysis | `standard-checker` — exact quote + section + verdict |
 | "Quiz me", "5 questions on…", "mock exam", "drill…", submits answers | `quiz-master` — creates / grades quizzes, updates `04-assessments/weak-areas.md` |
 | "What should I study today?", progress, missed days, weekly review, plan change | `study-planner` — maintains `00-plan/` |
