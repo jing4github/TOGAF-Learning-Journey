@@ -2,8 +2,8 @@
 
 | Week | Dates | Course sections | Focus | Planned h | Actual h | Quiz score | Notes |
 |---|---|---|---|---|---|---|---|
-| W0 | Dec 5–6 | 1 | Setup · ✅ baseline done (71%, untimed) | 2 | | | |
-| W1 | Dec 7–13 | 2, 3 | EA basics, ADM overview, stakeholders/concerns/views · weak area: **Governance & Architecture Board** (Part 5 Ch. 3–4) | 7 | | | |
+| W0 | Dec 5–6 | 1 | Setup · ✅ baseline done (71%, untimed) | 2 | TODO: ask Jing | 71% (baseline, untimed) | ✅ Done 2026-12-10 (setup + baseline) |
+| W1 | Dec 7–13 | 2, 3 | EA basics, ADM overview, stakeholders/concerns/views · weak area: **Governance & Architecture Board** (Part 5 Ch. 3–4) | 7 | | | 2026-12-10: Sec 2 (EA basics) reviewed. Still todo: Sec 3, Governance weak area, Sunday quiz |
 | W2 | Dec 14–20 | 4, 5 | Preliminary + Phase A (largest section) · weak area: **Enterprise Continuum + 8 repository components** · **book exam** | 8 | | | |
 | W3 | Dec 21–27 | 6, 7, 8 | Phases B, C, D (Christmas — lighter) · weak area: **42010 concept model** | 5 | | | |
 | W4 | Dec 28–Jan 3 | 9, 10 | Phases E, F + **review of W1–W3 weak areas** · **redo Udemy tests 1 & 2 timed** | 6 | | | |
